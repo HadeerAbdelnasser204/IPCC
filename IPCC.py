@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np 
 from sklearn.metrics import accuracy_score, classification_report, precision_score, recall_score
 from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
@@ -14,10 +15,8 @@ print(data.isnull().sum())  # Check for missing values
 
 # Drop Missing Values
 dropped_data = data.dropna()
-
-
 # Replace with Average for numeric columns only
-numeric_data = data.select_dtypes(include=['number']) # Select only numeric columns
+numeric_data = data.select_dtypes(include=['number'])
 
 data[numeric_data.columns] = numeric_data.fillna(numeric_data.mean()) # Fill missing values in numeric cols with mean
 print(data.isnull().sum())
@@ -43,9 +42,9 @@ model.fit(X_train, y_train)
 # Make predictions on the test set
 y_pred = model.predict(X_test)
 
-# Accuracy, Precision, Recall, and Classification Report
+# Accuracy, Precision, Recall, and Classification
 naiveBayes_accuracy = accuracy_score(y_test, y_pred)
-naiveBayes_precision = precision_score(y_test, y_pred, average='weighted')  # Use 'weighted' for multi-class classification
+naiveBayes_precision = precision_score(y_test, y_pred, average='weighted')
 naiveBayes_recall = recall_score(y_test, y_pred, average='weighted')
 
 print(f"\nNaïve Bayes Accuracy: {naiveBayes_accuracy:.2f}")
@@ -66,9 +65,9 @@ model.fit(X_train, y_train)
 # Make predictions on the test set
 y_pred = model.predict(X_test)
 
-# Accuracy, Precision, Recall, and Classification Report
+# Accuracy, Precision, Recall, and Classification
 KNN_accuracy = accuracy_score(y_test, y_pred)
-KNN_precision = precision_score(y_test, y_pred, average='weighted')  # Use 'weighted' for multi-class classification
+KNN_precision = precision_score(y_test, y_pred, average='weighted')
 KNN_recall = recall_score(y_test, y_pred, average='weighted')
 
 print(f"\nkNN Accuracy: {KNN_accuracy:.2f}")
@@ -87,10 +86,9 @@ model.fit(X_train, y_train)
 # Make predictions on the test set
 y_pred = model.predict(X_test)
 
-
-# Accuracy, Precision, Recall, and Classification Report
+# Accuracy, Precision, Recall, and Classification
 decisionTree_accuracy = accuracy_score(y_test, y_pred)
-decisionTree_precision = precision_score(y_test, y_pred, average='weighted')  # Use 'weighted' for multi-class classification
+decisionTree_precision = precision_score(y_test, y_pred, average='weighted')
 decisionTree_recall = recall_score(y_test, y_pred, average='weighted')
 
 print(f"\nDecision Tree Accuracy: {decisionTree_accuracy:.2f}")
@@ -100,6 +98,13 @@ print("\nDecision Tree Classification Report:")
 print(classification_report(y_test, y_pred))
 
 
+# -------------------------------------------- KNN Implemented Model --------------------------------------------
+
+def eucDistance(p1, p2):
+    return np.sqrt(np.sum((p1 - p2) ** 2))
+
+def predict():
+    return 
 
 
 
