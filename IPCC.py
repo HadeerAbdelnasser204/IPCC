@@ -100,11 +100,17 @@ print(classification_report(y_test, y_pred))
 
 # -------------------------------------------- KNN Implemented Model --------------------------------------------
 
-def eucDistance(p1, p2):
+def eucDis(p1, p2):
     return np.sqrt(np.sum((p1 - p2) ** 2))
 
-def predict():
+def predict(X_train, y_train, X_test, k):
+    for test_point in X_test:
+        neighbours = []
+        for train_point in X_train:
+            distance = eucDis(test_point, train_point)
+            neighbours.append(distance)
     return 
+
 
 
 
