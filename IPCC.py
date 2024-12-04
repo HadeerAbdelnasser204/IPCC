@@ -14,29 +14,37 @@ data = pd.read_csv('weather_forecast_data.csv')
 #-------------------------------------------- Preprocessing--------------------------------------------
 
 # 1. Check for missing values
+print("Missing Values")
 print(data.isnull().sum())
+print(data)
 
 # 2. handling missing data
 # 2.1 Drop missing values
+print("Uisng Dropping Method:")
 dropped_data = data.dropna()
+print(dropped_data.isnull().sum())
+print(dropped_data)
 
 # 2.2 Replace with average of feature(mean)
+print("Uisng Average Method:")
 numeric_data = data.select_dtypes(include=['number'])
 data[numeric_data.columns] = numeric_data.fillna(numeric_data.mean())
 print(data.isnull().sum())
+print(data)
 
 
 # Separate features and labels
 features = data.iloc[:, :-1]
 labels = data.iloc[:, -1]
 
+# 4. Splitting data
+X_train, X_test, y_train, y_test = train_test_split(features, labels, test_size=0.2, random_state=42)
+
 # 3. Data Scalaing 
 print(features.describe())
 scaler = StandardScaler()
-scaled_features = scaler.fit_transform(features)
-
-# 4. Splitting data
-X_train, X_test, y_train, y_test = train_test_split(features, labels, test_size=0.2, random_state=42)
+scaled_features_train = scaler.fit_transform(X_train)
+scaled_features_test = scaler.transform(X_test)
 
 # -------------------------------------------- 1. Naïve Bayes Model --------------------------------------------
 # Initialize Naïve Bayes model
@@ -113,7 +121,7 @@ class kNN:
     def __init__(self, k=5):
         self.k = k
     
-    def eucDis(p1, p2):
+    def eucDis(self,p1, p2):
         return np.sqrt(np.sum((p1 - p2) ** 2))
 
     def fit(self, X_train, y_train):
