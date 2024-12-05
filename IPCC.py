@@ -43,8 +43,8 @@ X_train, X_test, y_train, y_test = train_test_split(features, labels, test_size=
 # 3. Data Scalaing 
 print(features.describe())
 scaler = StandardScaler()
-scaled_features_train = scaler.fit_transform(X_train)
-scaled_features_test = scaler.transform(X_test)
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
 
 # -------------------------------------------- 1. Naïve Bayes Model --------------------------------------------
 # Initialize Naïve Bayes model
